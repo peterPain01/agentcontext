@@ -29,7 +29,9 @@ function stat(path: string) {
 // Only operate on ordinary files below known directories.
 function read(path: string): string | null {
   const full = resolve(path);
-  for (let p = dirname(full); p !== dirname(p); p = dirname(p)) {
+  const parents: string[] = [];
+  for (let p = dirname(full); p !== dirname(p); p = dirname(p)) parents.push(p);
+  for (const p of parents.reverse()) {
     const s = stat(p);
     if (s && !s.isDirectory()) throw Error('Unsafe parent directory for ' + path);
   }
