@@ -1,0 +1,25 @@
+{
+  "name": "@peterpain01/agentcontext",
+  "version": "0.1.0",
+  "description": "Check and sync project instructions and hand off work between coding agents.",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:peterPain01/agentcontext",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "agentcontext": "agentcontext.mjs"
+  },
+  "files": [
+    "agentcontext.mjs",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test.mjs",
+    "prepack": "npm run build"
+  }
+}
